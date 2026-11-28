@@ -1,0 +1,15 @@
+# Maven
+target/
+
+# Eclipse
+.settings/
+.project
+.classpath
+.metadata/
+
+# IntelliJ
+.idea/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
