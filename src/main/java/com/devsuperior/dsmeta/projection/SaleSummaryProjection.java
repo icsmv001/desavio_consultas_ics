@@ -4,7 +4,7 @@ import java.time.LocalDate;
 
 public interface SaleSummaryProjection {
 	
-	Double getAmount();
-    String getName();
+	 String getSellerName();
+	    Double getTotal();
 
 }
