@@ -1,5 +1,4 @@
 package com.devsuperior.dsmeta.controllers;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -16,19 +15,9 @@ import com.devsuperior.dsmeta.dto.SaleReportDTO;
 import com.devsuperior.dsmeta.services.SaleService;
 
 
-//CONSULTAS:
-//	GET /sales/summary?minDate=2022-01-01&maxDate=2022-06-30 
-//	GET /sales/summary 
-
-//	GET /sales/report 
-//	GET /sales/report?minDate=2022-05-01&maxDate=2022-05-31&name=odinson 
-
-
-
 @RestController
 @RequestMapping(value = "/sales")
 public class SaleController {
-
 	@Autowired
 	private SaleService service;
 	
@@ -38,11 +27,8 @@ public class SaleController {
 		return ResponseEntity.ok(dto);
 	}
 
-	
-
-
-// CONSULTA
-// GET /sales/report 
+// CONSULTAS INDIVIDUAIS 
+// GET /sales/report ( SE NAO FOR INFORMADO PARAMETROS DE DATA, RETORNAR PERIODO DE UM ANO RETROATIVO).
 // GET /sales/report?minDate=2022-05-01&maxDate=2022-05-31&name=odinson 
 	@GetMapping(value = "/report")
 	public ResponseEntity<Page<SaleReportDTO>> searchReport(
@@ -59,7 +45,7 @@ public class SaleController {
 	
 	
 
-// CONSULTAS:
+// CONSULTAS POR TOTALIZACAO "SUMARIZADAS:
 // GET /sales/summary?minDate=2022-01-01&maxDate=2022-06-30 
 // GET /sales/summary 
 	
