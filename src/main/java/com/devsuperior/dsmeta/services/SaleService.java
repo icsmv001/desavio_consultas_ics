@@ -24,124 +24,68 @@ public class SaleService {
 
 	@Autowired
 	private SaleRepository repository;
-	
+
 	public SaleMinDTO findById(Long id) {
 		Optional<Sale> result = repository.findById(id);
 		Sale entity = result.get();
 		return new SaleMinDTO(entity);
 	}
-	
-	
-	
-    // =========================================================
-    // RELATÓRIO DE VENDAS ANALITICO
-    // =========================================================
-	 @Transactional(readOnly = true)
-	public Page<SaleReportDTO> searchReport(
-			String minDate,
-			String maxDate,
-			String name,
-			Pageable pageable) {
 
-		 // -----------------------------------------------------
-	        // 1. Data atual do sistema
-	        // -----------------------------------------------------
-	        LocalDate today = LocalDate.ofInstant(
-	                Instant.now(),
-	                ZoneId.systemDefault());
+	// Relatorio de vendas analitico
 
-	        // -----------------------------------------------------
-	        // 2. Data final
-	        //    Se não informada, utiliza a data atual.
-	        // -----------------------------------------------------
-	        LocalDate fim = (maxDate != null && !maxDate.isBlank())
-	                ? LocalDate.parse(maxDate)
-	                : today;
+	@Transactional(readOnly = true)
+	public Page<SaleReportDTO> searchReport(String minDate, String maxDate, String name, Pageable pageable) {
 
-	        // -----------------------------------------------------
-	        // 3. Data inicial
-	        //    Se não informada, utiliza 1 ano antes da data final.
-	        // -----------------------------------------------------
-	        LocalDate inicio = (minDate != null && !minDate.isBlank())
-	                ? LocalDate.parse(minDate)
-	                : fim.minusYears(1L);
+		// 1. variavel TODAY, para receber Data atual do sistema
+		LocalDate today = LocalDate.ofInstant(Instant.now(), ZoneId.systemDefault());
 
-	        // -----------------------------------------------------
-	        // 4. Nome do vendedor
-	        //    Se não informado, utiliza texto vazio.
-	        // -----------------------------------------------------
-	        String nome = (name != null) ? name : "";
+		// 2. variavel fim, para receber data final informad ou data corrente,
+		// usando operador ternário (? :)
+		LocalDate fim = (maxDate != null && !maxDate.isBlank()) ? LocalDate.parse(maxDate) : today;
 
-	        // -----------------------------------------------------
-	        // 5. Consulta ao banco com os parâmetros tratados
-	        // -----------------------------------------------------
-	        
-		
-        Page<SaleReportProjection> page = 
-        		repository.searchReport(inicio, fim, nome, pageable);
-    
-        return page.map(projection -> new SaleReportDTO(
-                        projection.getId(),
-                        projection.getAmount(),
-                        projection.getDate(),
-                        projection.getName()));
-                
-    }
-	
-	
-	
-	 // =========================================================
-	    // RELATÓRIO DE VENDAS SINTETICO/SUMARIZADO
-	    // =========================================================
-		 @Transactional(readOnly = true)
-		public Page<SaleSummaryDTO> searchSummary(
-				String minDate,
-				String maxDate,
-				Pageable pageable) {
+		// 3. variavel inicio, se nao informado, recebe data de 1 ano antes da data
+		// final, usando operador ternário (? :)
+		LocalDate inicio = (minDate != null && !minDate.isBlank()) ? LocalDate.parse(minDate) : fim.minusYears(1L);
 
-			 // -----------------------------------------------------
-		        // 1. Data atual do sistema
-		        // -----------------------------------------------------
-		        LocalDate today = LocalDate.ofInstant(
-		                Instant.now(),
-		                ZoneId.systemDefault());
+		// 4. Nome do vendedor, Se não informado, utiliza texto vazio, usando operador
+		// ternário (? :)
+		// -----------------------------------------------------
+		String nome = (name != null) ? name : "";
 
-		        // -----------------------------------------------------
-		        // 2. Data final
-		        //    Se não informada, utiliza a data atual.
-		        // -----------------------------------------------------
-		        LocalDate fim = (maxDate != null && !maxDate.isBlank())
-		                ? LocalDate.parse(maxDate)
-		                : today;
+		Page<SaleReportProjection> page = repository.searchReport(inicio, fim, nome, pageable);
+		return page.map(projection -> new SaleReportDTO(projection.getId(), projection.getAmount(),
+				projection.getDate(), projection.getName()));
+	}
 
-		        // -----------------------------------------------------
-		        // 3. Data inicial
-		        //    Se não informada, utiliza 1 ano antes da data final.
-		        // -----------------------------------------------------
-		        LocalDate inicio = (minDate != null && !minDate.isBlank())
-		                ? LocalDate.parse(minDate)
-		                : fim.minusYears(1L);
+	// RELATÓRIO DE VENDAS SINTETICO/SUMARIZADO
+	@Transactional(readOnly = true)
+	public Page<SaleSummaryDTO> searchSummary(String minDate, String maxDate, Pageable pageable) {
 
-		       // -----------------------------------------------------
-		        // 5. Consulta ao banco com os parâmetros tratados
-		        // -----------------------------------------------------
-		        
-			
-	        Page<SaleSummaryProjection> page = 
-	        		repository.searchSummary(inicio, fim,  pageable);
-	    
-	        return page.map(projection -> new SaleSummaryDTO(
-	                        projection.getSellerName(),
-	                        projection.getTotal()));
-	        
-	                
-	    }
-		
+		// -----------------------------------------------------
+		// 1. Data atual do sistema
+		// -----------------------------------------------------
+		LocalDate today = LocalDate.ofInstant(Instant.now(), ZoneId.systemDefault());
 
-	
-	
-	
-	
-	
-	
+		// -----------------------------------------------------
+		// 2. Data final
+		// Se não informada, utiliza a data atual.
+		// -----------------------------------------------------
+		LocalDate fim = (maxDate != null && !maxDate.isBlank()) ? LocalDate.parse(maxDate) : today;
+
+		// -----------------------------------------------------
+		// 3. Data inicial
+		// Se não informada, utiliza 1 ano antes da data final.
+		// -----------------------------------------------------
+		LocalDate inicio = (minDate != null && !minDate.isBlank()) ? LocalDate.parse(minDate) : fim.minusYears(1L);
+
+		// -----------------------------------------------------
+		// 5. Consulta ao banco com os parâmetros tratados
+		// -----------------------------------------------------
+
+		Page<SaleSummaryProjection> page = repository.searchSummary(inicio, fim, pageable);
+
+		return page.map(projection -> new SaleSummaryDTO(projection.getSellerName(), projection.getTotal()));
+
+	}
+
 }

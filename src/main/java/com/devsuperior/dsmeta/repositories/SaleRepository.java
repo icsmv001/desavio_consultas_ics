@@ -13,7 +13,6 @@ import com.devsuperior.dsmeta.projection.SaleReportProjection;
 import com.devsuperior.dsmeta.projection.SaleSummaryProjection;
 
 public interface SaleRepository extends JpaRepository<Sale, Long> {
-
 	@Query( nativeQuery = true, value = "SELECT s.id AS id,s.amount AS amount, s.date AS date,seller.name AS name "
 			+ "FROM tb_sales s "
 			+ "LEFT JOIN tb_seller seller     ON seller.id = s.seller_id "
@@ -38,7 +37,6 @@ public interface SaleRepository extends JpaRepository<Sale, Long> {
 		            @Param("minDate") LocalDate minDate,
 		            @Param("maxDate") LocalDate maxDate,
 		            Pageable pageable);
-		
 }
 
 

@@ -28,37 +28,29 @@ public class SaleReportDTO {
 		name = entity.getSeller().getName();
 	}
 
-
 	public Long getId() {
 		return id;
 	}
-
 
 	public void setId(Long id) {
 		this.id = id;
 	}
 
-
 	public Double getAmount() {
 		return amount;
 	}
-
 
 	public void setAmount(Double amount) {
 		this.amount = amount;
 	}
 
-
 	public LocalDate getDate() {
 		return date;
 	}
 
-
 	public void setDate(LocalDate date) {
 		this.date = date;
 	}
-
-	
 	
 	 public String getName() {
 	        return name;
@@ -68,7 +60,6 @@ public class SaleReportDTO {
 	public int hashCode() {
 		return Objects.hash(id);
 	}
-
 
 	@Override
 	public boolean equals(Object obj) {
@@ -80,15 +71,5 @@ public class SaleReportDTO {
 			return false;
 		SaleReportDTO other = (SaleReportDTO) obj;
 		return Objects.equals(id, other.id);
-	}
-
-	
-	
-	
-	
-	
-	
-	
-	
-	
+	}	
 }

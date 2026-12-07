@@ -23,6 +23,4 @@ public class SaleSummaryDTO {
         return total;
     }
 	
-	
-	
 }
