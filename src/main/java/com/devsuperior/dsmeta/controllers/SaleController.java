@@ -1,4 +1,6 @@
 package com.devsuperior.dsmeta.controllers;
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -29,22 +31,22 @@ public class SaleController {
 
    // CONSULTAS INDIVIDUAIS 
    @GetMapping(value = "/report")
-	public ResponseEntity<Page<SaleReportDTO>> searchReport(
+	public ResponseEntity<List<SaleReportDTO>> searchReport(
 	        @RequestParam(required = false) String minDate,
 	        @RequestParam(required = false) String maxDate,
-	        @RequestParam(required = false) String name,
-	        @PageableDefault(size = 10) Pageable pageable) {
-	    Page<SaleReportDTO> list = service.searchReport(minDate, maxDate, name, pageable);
+	        @RequestParam(required = false) String name
+	        ) {
+	    List<SaleReportDTO> list = service.searchReport(minDate, maxDate, name);
 	    return ResponseEntity.ok(list);
 	}
 	
 	// CONSULTAS POR TOTALIZACAO "SUMARIZADAS:
     @GetMapping(value = "/summary")
-	public ResponseEntity<Page<SaleSummaryDTO>> searchSummary(
+	public ResponseEntity<List<SaleSummaryDTO>> searchSummary(
 	        @RequestParam(required = false) String minDate,
 	        @RequestParam(required = false) String maxDate,
 	        @PageableDefault(size = 10) Pageable pageable) {
-       Page<SaleSummaryDTO> list = service.searchSummary(minDate, maxDate,  pageable);
+       List<SaleSummaryDTO> list = service.searchSummary(minDate, maxDate);
 	   return ResponseEntity.ok(list);
 	}
 	

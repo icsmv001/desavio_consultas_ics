@@ -3,6 +3,7 @@ package com.devsuperior.dsmeta.services;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,7 +35,7 @@ public class SaleService {
 	// Relatorio de vendas analitico
 
 	@Transactional(readOnly = true)
-	public Page<SaleReportDTO> searchReport(String minDate, String maxDate, String name, Pageable pageable) {
+	public List<SaleReportDTO> searchReport(String minDate, String maxDate, String name) {
 
 		// 1. variavel TODAY, para receber Data atual do sistema
 		LocalDate today = LocalDate.ofInstant(Instant.now(), ZoneId.systemDefault());
@@ -52,14 +53,19 @@ public class SaleService {
 		// -----------------------------------------------------
 		String nome = (name != null) ? name : "";
 
-		Page<SaleReportProjection> page = repository.searchReport(inicio, fim, nome, pageable);
-		return page.map(projection -> new SaleReportDTO(projection.getId(), projection.getAmount(),
-				projection.getDate(), projection.getName()));
+		List<SaleReportProjection> list = repository.searchReport(inicio, fim, nome);
+		return list.stream()
+				.map(projection -> new SaleReportDTO(
+						projection.getId(), 
+						projection.getAmount(),
+				        projection.getDate(), 
+				        projection.getSellerName()))
+				     .toList();
 	}
 
 	// RELATÓRIO DE VENDAS SINTETICO/SUMARIZADO
 	@Transactional(readOnly = true)
-	public Page<SaleSummaryDTO> searchSummary(String minDate, String maxDate, Pageable pageable) {
+	public List<SaleSummaryDTO> searchSummary(String minDate, String maxDate) {
 
 		// -----------------------------------------------------
 		// 1. Data atual do sistema
@@ -82,9 +88,13 @@ public class SaleService {
 		// 5. Consulta ao banco com os parâmetros tratados
 		// -----------------------------------------------------
 
-		Page<SaleSummaryProjection> page = repository.searchSummary(inicio, fim, pageable);
+		List<SaleSummaryProjection> list = repository.searchSummary(inicio, fim);
 
-		return page.map(projection -> new SaleSummaryDTO(projection.getSellerName(), projection.getTotal()));
+		return list.stream()
+				.map(projection -> new SaleSummaryDTO(
+						projection.getSellerName(), 
+						projection.getTotal()))
+				      .toList();
 
 	}
 

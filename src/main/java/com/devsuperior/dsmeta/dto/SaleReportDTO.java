@@ -10,24 +10,33 @@ public class SaleReportDTO {
 	private Long id;
 	private Double amount;
 	private LocalDate date;
-	private String name;
+	private String sellerName;
 	
-	public SaleReportDTO(Long id, Double amount, LocalDate date, String name) {
+	public SaleReportDTO(Long id, Double amount, LocalDate date, String sellerName) {
 		super();
 		this.id = id;
 		this.amount = amount;
 		this.date = date;
-		this.name = name;
+		this.sellerName = sellerName;
 	}
 	
+    public String getSellerName() {
+        return sellerName;
+    }
 	
 	public SaleReportDTO(Sale entity) {
 		id = entity.getId();
 		amount = entity.getAmount();
 		date =  entity.getDate();
-		name = entity.getSeller().getName();
+	
 	}
 
+	
+	
+	
+	
+	
+	
 	public Long getId() {
 		return id;
 	}
@@ -52,10 +61,8 @@ public class SaleReportDTO {
 		this.date = date;
 	}
 	
-	 public String getName() {
-	        return name;
-	    }
-
+		 
+	 
 	@Override
 	public int hashCode() {
 		return Objects.hash(id);

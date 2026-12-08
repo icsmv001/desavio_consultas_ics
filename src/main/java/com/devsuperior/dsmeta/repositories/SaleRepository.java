@@ -1,6 +1,7 @@
 package com.devsuperior.dsmeta.repositories;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -13,17 +14,16 @@ import com.devsuperior.dsmeta.projection.SaleReportProjection;
 import com.devsuperior.dsmeta.projection.SaleSummaryProjection;
 
 public interface SaleRepository extends JpaRepository<Sale, Long> {
-	@Query( nativeQuery = true, value = "SELECT s.id AS id,s.amount AS amount, s.date AS date,seller.name AS name "
+	@Query( nativeQuery = true, value = "SELECT s.id AS id,s.amount AS amount, s.date AS date,seller.name AS sellerName "
 			+ "FROM tb_sales s "
 			+ "LEFT JOIN tb_seller seller     ON seller.id = s.seller_id "
 			+ "WHERE s.date BETWEEN :minDate AND :maxDate "
 			+ "AND (  seller.name  IS NULL   OR UPPER(seller.name) LIKE UPPER(CONCAT('%',:name,'%')  ) ) "
 			+ "ORDER BY s.date DESC ")
-    Page<SaleReportProjection> searchReport(
+    List<SaleReportProjection> searchReport(
             @Param("minDate") LocalDate minDate,
             @Param("maxDate") LocalDate maxDate,
-            @Param("name") String name,
-            Pageable pageable);
+            @Param("name") String name);
 	
 
 	@Query( nativeQuery = true, value = "SELECT t.NAME as sellerName, "
@@ -33,10 +33,9 @@ public interface SaleRepository extends JpaRepository<Sale, Long> {
 			+ "WHERE s.DATE  BETWEEN :minDate AND :maxDate "
 			+ "GROUP BY t.name "
 			+ "ORDER BY t.name  ASC" )
-			Page<SaleSummaryProjection> searchSummary(
+			List<SaleSummaryProjection> searchSummary(
 		            @Param("minDate") LocalDate minDate,
-		            @Param("maxDate") LocalDate maxDate,
-		            Pageable pageable);
+		            @Param("maxDate") LocalDate maxDate);
 }
 
 
