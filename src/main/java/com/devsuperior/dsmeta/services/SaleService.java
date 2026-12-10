@@ -67,10 +67,8 @@ public class SaleService {
 				        
 	}
 	
+	// Relatorio de vendas sintatico/sumarizado/ Sem Paginacao - ok
 	
-	
-
-	// Relatorio de vendas sintatico/sumarizado/ Sem Paginacao
 	@Transactional(readOnly = true)
 	public List<SaleSummaryDTO> searchSummary(String minDate, String maxDate) {
 
