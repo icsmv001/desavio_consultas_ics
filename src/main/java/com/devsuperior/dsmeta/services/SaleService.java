@@ -32,11 +32,16 @@ public class SaleService {
 		return new SaleMinDTO(entity);
 	}
 
-	// Relatorio de vendas analitico
+	// Relatorio de vendas analitico Paginado
 
 	@Transactional(readOnly = true)
-	public List<SaleReportDTO> searchReport(String minDate, String maxDate, String name) {
-
+	public Page<SaleReportDTO> searchReport(String minDate, String maxDate, String name, Pageable pageable) {
+		// ----------------------------------------------------------------------------------------------
+        // No service, pegamos os parametros informados no controller, e aplicamos as regras de negocio,
+		// pertinentes, tratativas, deparas, etc...
+		// o resultado final, é o que sera enviado para o repository ja transformado, para acesso ao bd e 
+		// realizar a devida persistencia.
+		// -----------------------------------------------------------------------------------------------
 		// 1. variavel TODAY, para receber Data atual do sistema
 		LocalDate today = LocalDate.ofInstant(Instant.now(), ZoneId.systemDefault());
 
@@ -53,17 +58,19 @@ public class SaleService {
 		// -----------------------------------------------------
 		String nome = (name != null) ? name : "";
 
-		List<SaleReportProjection> list = repository.searchReport(inicio, fim, nome);
-		return list.stream()
-				.map(projection -> new SaleReportDTO(
+		Page<SaleReportProjection> page = repository.searchReport(inicio, fim, nome, pageable );
+		return page.map(projection -> new SaleReportDTO(
 						projection.getId(), 
 						projection.getAmount(),
-				        projection.getDate(), 
-				        projection.getSellerName()))
-				     .toList();
+				        projection.getDate(),
+				        projection.getSellerName()));
+				        
 	}
+	
+	
+	
 
-	// RELATÓRIO DE VENDAS SINTETICO/SUMARIZADO
+	// Relatorio de vendas sintatico/sumarizado/ Sem Paginacao
 	@Transactional(readOnly = true)
 	public List<SaleSummaryDTO> searchSummary(String minDate, String maxDate) {
 

@@ -20,12 +20,14 @@ public interface SaleRepository extends JpaRepository<Sale, Long> {
 			+ "WHERE s.date BETWEEN :minDate AND :maxDate "
 			+ "AND (  seller.name  IS NULL   OR UPPER(seller.name) LIKE UPPER(CONCAT('%',:name,'%')  ) ) "
 			+ "ORDER BY s.date DESC ")
-    List<SaleReportProjection> searchReport(
+    Page<SaleReportProjection> searchReport(
             @Param("minDate") LocalDate minDate,
             @Param("maxDate") LocalDate maxDate,
-            @Param("name") String name);
+            @Param("name") String name,
+            Pageable pageable);
 	
 
+	
 	@Query( nativeQuery = true, value = "SELECT t.NAME as sellerName, "
 			+ "SUM(s.amount) as total "
 			+ "FROM tb_sales s "

@@ -29,14 +29,15 @@ public class SaleController {
 		return ResponseEntity.ok(dto);
 	}
 
-   // CONSULTAS INDIVIDUAIS 
+   // CONSULTAS INDIVIDUAIS COM PAGINACAO 
    @GetMapping(value = "/report")
-	public ResponseEntity<List<SaleReportDTO>> searchReport(
+	public ResponseEntity<Page<SaleReportDTO>> searchReport(
 	        @RequestParam(required = false) String minDate,
 	        @RequestParam(required = false) String maxDate,
-	        @RequestParam(required = false) String name
-	        ) {
-	    List<SaleReportDTO> list = service.searchReport(minDate, maxDate, name);
+	        @RequestParam(required = false) String name,
+	        @PageableDefault(size = 10) Pageable pageable ) {
+	   
+	    Page<SaleReportDTO> list = service.searchReport(minDate, maxDate, name ,pageable);
 	    return ResponseEntity.ok(list);
 	}
 	
